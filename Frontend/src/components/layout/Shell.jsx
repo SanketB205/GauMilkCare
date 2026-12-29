@@ -17,6 +17,7 @@ import {
   ChevronsRight,
 } from 'lucide-react'
 import { Logo } from './Logo'
+import { ThemeToggle } from '../common/ThemeToggle'
 import { CowIcon, LanguageSelector, Modal } from '../common/UI'
 import { useFarm } from '../../context/FarmContext'
 import { useAuth } from '../../context/AuthContext'
@@ -130,6 +131,7 @@ export default function Shell() {
         </div>
         <div className="toolbar">
           <LanguageSelector />
+          <ThemeToggle />
           <div className="relative">
             <button
               className="icon-button relative"

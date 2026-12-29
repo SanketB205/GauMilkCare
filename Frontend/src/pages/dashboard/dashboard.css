@@ -91,15 +91,42 @@
   border-color: #cde4d5;
   color: #14753c;
 }
+[data-theme='dark'] .quick > .stats > .outline {
+  color: var(--color-primary-dark);
+  border-color: #3d6854;
+}
+[data-theme='dark'] .welcome {
+  background: #18382d;
+}
+[data-theme='dark'] .welcome:before {
+  filter: brightness(0.62) saturate(0.83);
+}
+@media (min-width: 721px) {
+  [data-theme='dark'] .welcome:before {
+    mask-image: linear-gradient(to right, transparent 6%, #000 43%);
+  }
+}
+[data-theme='dark'] .welcome h1 {
+  color: #e0ffeb;
+}
+[data-theme='dark'] .farm-info {
+  color: #c4e1d1;
+}
+[data-theme='dark'] .farm-info svg {
+  color: var(--color-primary);
+}
+[data-theme='dark'] .farm-info span + span {
+  border-color: #48765e;
+}
 .action-plus {
   position: absolute;
   top: -4px;
   right: -7px;
-  background: white;
+  background: var(--color-surface);
   border-radius: 100%;
 }
 .primary .action-plus {
-  background: #15803d;
+  background: var(--color-accent);
 }
 .dash-grid {
   display: grid;
@@ -129,7 +156,7 @@
 }
 .legend span {
   gap: 7px;
-  color: #52606b;
+  color: var(--color-secondary);
   font-size: 13px;
 }
 .legend i {

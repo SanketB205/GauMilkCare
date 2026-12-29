@@ -12,9 +12,16 @@ import { useLocale } from '../../hooks/useLocale'
 import { useFarm } from '../../context/FarmContext'
 import { rangeStart, shortDate, number } from '../../utils/dates'
 import { daily } from '../../utils/farm'
+export const tooltipStyle = {
+  backgroundColor: 'var(--color-surface)',
+  border: '1px solid var(--color-control-line)',
+  borderRadius: 12,
+  color: 'var(--color-ink)',
+}
+
 const series = [
-  ['morning', '#16a05a'],
-  ['evening', '#f5a318'],
+  ['morning', 'var(--color-series)'],
+  ['evening', 'var(--color-series-alt)'],
 ]
 export function Trend({ values, tone }) {
   const id = useId()
@@ -68,25 +75,25 @@ export function Chart({ rows, lines = series }) {
                 </linearGradient>
               ))}
             </defs>
-            <CartesianGrid vertical={false} strokeDasharray="4 4" stroke="#e2e9e4" />
+            <CartesianGrid vertical={false} strokeDasharray="4 4" stroke="var(--color-line)" />
             <XAxis
               dataKey="label"
               axisLine={false}
               tickLine={false}
               tickMargin={10}
               minTickGap={14}
-              tick={{ fill: '#626e7b', fontSize: 12 }}
+              tick={{ fill: 'var(--color-muted)', fontSize: 12 }}
             />
             <YAxis
               width="auto"
               axisLine={false}
               tickLine={false}
               tickMargin={10}
-              tick={{ fill: '#626e7b', fontSize: 12 }}
+              tick={{ fill: 'var(--color-muted)', fontSize: 12 }}
               tickFormatter={(n) => number(n) + (lines === series ? ' ' + t('litre') : '')}
             />
             <Tooltip
-              contentStyle={{ borderRadius: 12, border: '1px solid #e5e7eb' }}
+              contentStyle={tooltipStyle}
               formatter={(n) => number(n) + (lines === series ? ' ' + t('litre') : '')}
             />
             {lines.map(([key, color]) => (
@@ -100,7 +107,7 @@ export function Chart({ rows, lines = series }) {
                 strokeWidth={2.7}
                 dot={
                   rows.length <= 10
-                    ? { r: 4, fill: color, stroke: 'white', strokeWidth: 1.5 }
+                    ? { r: 4, fill: color, stroke: 'var(--color-surface)', strokeWidth: 1.5 }
                     : false
                 }
                 isAnimationActive={false}

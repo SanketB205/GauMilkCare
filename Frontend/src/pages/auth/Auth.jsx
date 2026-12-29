@@ -6,6 +6,7 @@ import { useAuth } from '../../context/AuthContext'
 import { useLocale } from '../../hooks/useLocale'
 import { authService } from '../../services/authService'
 import { Button, LanguageSelector, Input } from '../../components/common/UI'
+import { ThemeToggle } from '../../components/common/ThemeToggle'
 import { Logo } from '../../components/layout/Logo'
 import {
   ProfileFields,
@@ -54,7 +55,10 @@ export default function Auth({ mode }) {
       <div className="card panel w-full max-w-md">
         <div className="flex items-center justify-between gap-2 flex-wrap">
           <Logo />
-          <LanguageSelector />
+          <div className="auth-tools flex items-center">
+            <LanguageSelector />
+            <ThemeToggle />
+          </div>
         </div>
         <p className="text-muted text-sm mt-2">{t('tagline')}</p>
         <h1 className="mt-6 mb-4">{t(mode)}</h1>

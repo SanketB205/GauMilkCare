@@ -5,6 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <link rel="icon" href="/cow.svg" type="image/svg+xml" />
     <meta name="theme-color" content="#15803d" />
+    <script>
+      // Restore the saved theme before the first paint.
+      document.documentElement.dataset.theme =
+        localStorage.getItem('gau.theme') === 'dark' ? 'dark' : 'light'
+    </script>
     <title>GauMilkCare</title>
   </head>
   <body>

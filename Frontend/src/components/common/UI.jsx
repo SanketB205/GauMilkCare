@@ -65,7 +65,7 @@ export function Field({ label, error, children, required }) {
       <label>
         <span>
           {label}
-          {required && <span className="text-red-600"> *</span>}
+          {required && <span className="text-error"> *</span>}
         </span>
         {children}
       </label>

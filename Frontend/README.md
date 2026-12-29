@@ -25,7 +25,7 @@ The first visit opens Rajesh Patil's sample farm with 24 cows and 95 days of col
 - To try an empty farm, open the profile menu, log out and create a local account. Each farmer has a separate dataset.
 - To return to the sample farm, use `rajesh@example.com` or `9876543210` with any test password of at least six characters.
 - The sample includes both sessions for the launch day. Open the existing entry to edit it, or use a different day or an empty farm to add milk.
-- Use Settings to change profile details and notification preferences. The globe switches language immediately.
+- Use Settings to change profile details and notification preferences. The globe switches language immediately. Use the moon or sun beside it to switch themes. Light mode is the default. The theme is saved on this browser across logins.
 - The header bell opens recent notifications on desktop. On phones, use Alerts for the full list or More for pregnancy records, reports, profile and settings.
 
 **Authentication is simulated.** Use fictional test data. Registration and login check local identity and form validity. Passwords are never stored or checked against credentials. Password changes and recovery simulate completion and send no email. Remember me keeps the mock session in local storage. Otherwise it is scoped to the browser tab.

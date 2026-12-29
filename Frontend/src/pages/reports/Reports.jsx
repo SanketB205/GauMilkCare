@@ -22,7 +22,7 @@ import {
   Pagination,
   DataTable,
 } from '../../components/common/UI'
-import { Chart } from '../../components/dashboard/CollectionChart'
+import { Chart, tooltipStyle } from '../../components/dashboard/CollectionChart'
 import { IncomeNote } from '../../components/dashboard/Overview'
 import { reportTypes, reportService } from '../../services/reportService'
 import { excelReport, pdfReport } from '../../services/exportReport'
@@ -186,20 +186,24 @@ export default function Reports() {
                 <div className="h-72 mt-3">
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={plot} layout="vertical">
-                      <XAxis type="number" allowDecimals={false} />
+                      <XAxis stroke="var(--color-muted)" type="number" allowDecimals={false} />
                       <YAxis
+                        stroke="var(--color-muted)"
                         width={110}
                         type="category"
                         dataKey="label"
                         tick={{ fontSize: 12 }}
                         interval={0}
                       />
-                      <Tooltip />
+                      <Tooltip
+                        contentStyle={tooltipStyle}
+                        cursor={{ fill: 'var(--color-hover)' }}
+                      />
                       <Bar
                         isAnimationActive={false}
                         dataKey="count"
                         name={t('entries')}
-                        fill="#15803d"
+                        fill="var(--color-series)"
                         radius={5}
                       />
                     </BarChart>
@@ -211,11 +215,11 @@ export default function Reports() {
                   lines={
                     type === 'quality'
                       ? [
-                          ['fat', '#15803d'],
-                          ['snf', '#ea930c'],
+                          ['fat', 'var(--color-series)'],
+                          ['snf', 'var(--color-series-alt)'],
                         ]
                       : type === 'milkIncome'
-                        ? [['income', '#15803d']]
+                        ? [['income', 'var(--color-series)']]
                         : undefined
                   }
                 />
